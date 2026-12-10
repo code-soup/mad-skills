@@ -1,11 +1,12 @@
 # Mad Skills
 
-Agent Skills for PHP: language practices, design patterns, refactoring catalogs, WordPress OOP articles, and a hub skill that routes agents to the right reference.
+Agent Skills for PHP and WordPress: language practices, design patterns, refactoring catalogs, WordPress OOP articles, a hub skill, and guides for authoring new skills.
 
 ## Skills
 
 | Skill | `name` | Source |
 |-------|--------|--------|
+| [creating-skills](skills/creating-skills/) | `creating-skills` | [agentskills.io](https://agentskills.io) format guide |
 | [php-coding](skills/php-coding/) | `php-coding` | Hub |
 | [php-best-practices](skills/php-best-practices/) | `php-best-practices` | [haPHPiness](https://haphpiness.com) |
 | [php-design-patterns-by-refactoring-guru](skills/php-design-patterns-by-refactoring-guru/) | `php-design-patterns-by-refactoring-guru` | [Refactoring.Guru patterns](https://refactoring.guru/design-patterns/php) |
@@ -15,7 +16,7 @@ Agent Skills for PHP: language practices, design patterns, refactoring catalogs,
 
 ## Install (Skillshare)
 
-Tracked install (one git checkout, six skills):
+Tracked install (one git checkout, seven skills):
 
 ```bash
 skillshare install github.com/code-soup/mad-skills/skills --track

@@ -9,6 +9,7 @@ skillshare sync
 
 | Directory | Agent skill `name` |
 |-----------|-------------------|
+| `creating-skills/` | `creating-skills` |
 | `php-coding/` | `php-coding` |
 | `php-best-practices/` | `php-best-practices` |
 | `php-design-patterns-by-refactoring-guru/` | `php-design-patterns-by-refactoring-guru` |
@@ -16,4 +17,4 @@ skillshare sync
 | `wordpress-oop-patterns/` | `wordpress-oop-patterns` |
 | `wordpress-vendor-scoping-plugins/` | `wordpress-vendor-scoping-plugins` |
 
-Start with **`php-coding`** when the task spans language, patterns, refactoring, or WordPress architecture.
+Use **`creating-skills`** when adding or validating skills in this repo. Start with **`php-coding`** for PHP and WordPress development tasks.

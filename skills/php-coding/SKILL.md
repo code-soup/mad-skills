@@ -25,6 +25,12 @@ Single entry point for **Mad Skills** ([code-soup/mad-skills](https://github.com
 | Refactoring catalog | `php-refactoring-by-refactoring-guru` | [Refactoring.Guru](https://refactoring.guru/refactoring) |
 | Vendor scoping (PHP-Scoper) | `wordpress-vendor-scoping-plugins` | PHP-Scoper workflow |
 
+## Authoring
+
+| Skill | Use when |
+|-------|----------|
+| `creating-skills` | Writing or validating `SKILL.md` files for Mad Skills / Skillshare |
+
 ## When to use which skill
 
 | You need | Open |
