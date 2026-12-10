@@ -1,0 +1,19 @@
+# Mad Skills — skill index
+
+Install this directory via Skillshare:
+
+```bash
+skillshare install github.com/code-soup/mad-skills/skills --track
+skillshare sync
+```
+
+| Directory | Agent skill `name` |
+|-----------|-------------------|
+| `php-coding/` | `php-coding` |
+| `php-best-practices/` | `php-best-practices` |
+| `php-design-patterns-by-refactoring-guru/` | `php-design-patterns-by-refactoring-guru` |
+| `php-refactoring-by-refactoring-guru/` | `php-refactoring-by-refactoring-guru` |
+| `wordpress-oop-patterns/` | `wordpress-oop-patterns` |
+| `wordpress-vendor-scoping-plugins/` | `wordpress-vendor-scoping-plugins` |
+
+Start with **`php-coding`** when the task spans language, patterns, refactoring, or WordPress architecture.
