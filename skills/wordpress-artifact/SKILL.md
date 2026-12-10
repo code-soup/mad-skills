@@ -11,11 +11,11 @@ metadata:
 
 # Artifact
 
-Structured custom-post data for WordPress plugins: schema-driven admin (metabox-schema), one JSON document per post, light list summaries in the excerpt, optional searchable meta — with entity and repository bases so REST and background jobs do not parse posts by hand.
+Structured custom-post data for WordPress plugins: [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) for edit-screen rendering, field sanitization, and validation on save (MetaboxSchema Validator) — not rendering alone — plus one JSON document per post, light list summaries in the excerpt, optional searchable meta. Entity and repository bases keep REST and background jobs from parsing posts by hand.
 
 ## When to use
 
-- Adding or refactoring a **custom post type** whose fields are edited through **metabox-schema** (Renderer + Validator).
+- Adding or refactoring a **custom post type** whose fields are edited through **metabox-schema** (Renderer, field sanitization, Validator on save).
 - You want **entity + repository** boundaries (see mad-skills `wordpress-oop-patterns`) instead of ad hoc `get_post` + `json_decode` in REST or processors.
 - **Site-wide settings** (tabs, API keys, defaults) should stay in **codesoup/options**, not in artifact CPT JSON.
 
@@ -59,6 +59,6 @@ For end-to-end stubs (fictional **book** CPT, `ExamplePlugin` / **Acme Books**),
 
 ## Best practices
 
-- Keep **one** `metabox/schema.php` (or equivalent) as the single source of admin field definitions; pass the same array to Renderer and Validator.
+- Keep **one** `metabox/schema.php` (or equivalent) as the custom fields definition schema for that post type; pass the same array to Renderer and Validator.
 - Use the **repository** in REST controllers and background processors; never duplicate persistence field mapping.
 - Register hooks through `Hook_Registrar_Interface` and call `register()` once during plugin bootstrap.
