@@ -1,0 +1,159 @@
+name: 'WordPress Plugin Production Deploy'
+description: 'Build and deploy WordPress plugin from develop to master branch with production-ready files only'
+author: 'code-soup'
+branding:
+  icon: 'package'
+  color: 'blue'
+
+inputs:
+  node-version:
+    description: 'Node.js version to use for building assets'
+    required: false
+    default: '22'
+  
+  php-version:
+    description: 'PHP version for Composer dependencies'
+    required: false
+    default: '8.1'
+  
+  build-command:
+    description: 'npm command to build production assets'
+    required: false
+    default: 'npm run build:prod'
+  
+  composer-install:
+    description: 'Whether to run composer install'
+    required: false
+    default: 'true'
+  
+  target-branch:
+    description: 'Target production branch name'
+    required: false
+    default: 'master'
+  
+  production-files:
+    description: 'Space-separated list of files/directories to include in production'
+    required: false
+    default: 'includes vendor dist languages templates index.php run.php uninstall.php LICENSE.txt README.md CHANGELOG.md'
+
+  use-deployignore:
+    description: 'Use .deployignore file for exclusions (auto-detects if exists)'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Setup Node.js
+      uses: actions/setup-node@v5
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Setup PHP
+      uses: shivammathur/setup-php@v2
+      with:
+        php-version: ${{ inputs.php-version }}
+        tools: composer
+    
+    - name: Setup Git
+      run: |
+        git config --global user.name "github-actions[bot]"
+        git config --global user.email "github-actions[bot]@users.noreply.github.com"
+      shell: bash
+    
+    - name: Install Node dependencies and build
+      run: |
+        npm ci
+        ${{ inputs.build-command }}
+      shell: bash
+    
+    - name: Install production PHP dependencies
+      if: inputs.composer-install == 'true'
+      run: composer install --no-dev --optimize-autoloader --no-interaction
+      shell: bash
+    
+    - name: Prepare clean production directory
+      run: |
+        # Create temporary directory for production files
+        mkdir -p /tmp/production-release
+
+        # Copy production files
+        echo "Copying production files..."
+        for item in ${{ inputs.production-files }}; do
+          if [ -e "$item" ]; then
+            if [ -d "$item" ]; then
+              cp -r "$item" /tmp/production-release/
+            else
+              cp "$item" /tmp/production-release/
+            fi
+            echo "✓ Copied: $item"
+          else
+            echo "⚠ Skipped (not found): $item"
+          fi
+        done
+
+        # Process .deployignore if it exists and enabled
+        if [ "${{ inputs.use-deployignore }}" = "true" ] && [ -f ".deployignore" ]; then
+          echo "Found .deployignore - processing exclusions..."
+          cd /tmp/production-release
+
+          while IFS= read -r pattern || [ -n "$pattern" ]; do
+            # Skip comments and empty lines
+            [[ "$pattern" =~ ^[[:space:]]*# ]] && continue
+            [[ -z "$pattern" ]] && continue
+            [[ "$pattern" =~ ^[[:space:]]*$ ]] && continue
+
+            # Remove the pattern
+            if [ -e "$pattern" ]; then
+              rm -rf "$pattern"
+              echo "✗ Excluded: $pattern"
+            else
+              # Try glob pattern
+              if ls $pattern 2>/dev/null | grep -q .; then
+                rm -rf $pattern
+                echo "✗ Excluded (pattern): $pattern"
+              fi
+            fi
+          done < "$OLDPWD/.deployignore"
+
+          cd -
+          echo "✓ .deployignore processing complete"
+        else
+          echo "No .deployignore file found or disabled"
+        fi
+
+        # Create production .gitignore
+        cat > /tmp/production-release/.gitignore << 'EOF'
+        .DS_Store
+        .DS_Store?
+        Thumbs.db
+        ._*
+        .Spotlight-V100
+        .Trashes
+        .vscode
+        .cursor
+        .idea
+        *.log
+        EOF
+      shell: bash
+    
+    - name: Initialize production repository
+      run: |
+        cd /tmp/production-release
+        git init
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+        git add .
+        git commit -m "Production release from develop - $(date +'%Y-%m-%d %H:%M:%S')"
+      shell: bash
+    
+    - name: Force push to production branch
+      run: |
+        cd /tmp/production-release
+        git remote add origin https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        git push origin HEAD:${{ inputs.target-branch }} --force
+      shell: bash
+    
+    - name: Clean up
+      run: rm -rf /tmp/production-release
+      shell: bash

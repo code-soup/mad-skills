@@ -24,6 +24,7 @@ Single entry point for **Mad Skills** ([code-soup/mad-skills](https://github.com
 | Design patterns (PHP) | `php-design-patterns-by-refactoring-guru` | [Refactoring.Guru](https://refactoring.guru/design-patterns/php) |
 | Refactoring catalog | `php-refactoring-by-refactoring-guru` | [Refactoring.Guru](https://refactoring.guru/refactoring) |
 | Vendor scoping (PHP-Scoper) | `wordpress-vendor-scoping-plugins` | PHP-Scoper workflow |
+| Production deploy (GitHub Action) | `wordpress-plugin-production-deploy` | develop → master/main CI |
 
 ## Authoring
 
@@ -40,6 +41,7 @@ Single entry point for **Mad Skills** ([code-soup/mad-skills](https://github.com
 | Gang-of-Four style pattern with PHP sample | `php-design-patterns-by-refactoring-guru` → `references/patterns/{slug}.md` |
 | Name a smell, choose a refactoring, before/after structure | `php-refactoring-by-refactoring-guru` → `references/techniques/{slug}.md` |
 | Composer deps conflicting with theme/other plugins | `wordpress-vendor-scoping-plugins` → `SKILL.md`, `scripts/scope.py` |
+| CI: build on develop, ship clean production branch | `wordpress-plugin-production-deploy` → `SKILL.md`, `.deployignore` |
 
 ## Install (Skillshare)
 

@@ -13,10 +13,11 @@ Agent Skills for PHP and WordPress: language practices, design patterns, refacto
 | [php-refactoring-by-refactoring-guru](skills/php-refactoring-by-refactoring-guru/) | `php-refactoring-by-refactoring-guru` | [Refactoring.Guru refactoring](https://refactoring.guru/refactoring) |
 | [wordpress-oop-patterns](skills/wordpress-oop-patterns/) | `wordpress-oop-patterns` | [Carl Alexander](https://carlalexander.ca/) |
 | [wordpress-vendor-scoping-plugins](skills/wordpress-vendor-scoping-plugins/) | `wordpress-vendor-scoping-plugins` | PHP-Scoper workflow |
+| [wordpress-plugin-production-deploy](skills/wordpress-plugin-production-deploy/) | `wordpress-plugin-production-deploy` | [GitHub Action](https://github.com/code-soup/wp-plugin-production-deploy) |
 
 ## Install (Skillshare)
 
-Tracked install (one git checkout, seven skills):
+Tracked install (one git checkout, eight skills):
 
 ```bash
 skillshare install github.com/code-soup/mad-skills/skills --track

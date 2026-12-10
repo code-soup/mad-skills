@@ -16,5 +16,6 @@ skillshare sync
 | `php-refactoring-by-refactoring-guru/` | `php-refactoring-by-refactoring-guru` |
 | `wordpress-oop-patterns/` | `wordpress-oop-patterns` |
 | `wordpress-vendor-scoping-plugins/` | `wordpress-vendor-scoping-plugins` |
+| `wordpress-plugin-production-deploy/` | `wordpress-plugin-production-deploy` |
 
 Use **`creating-skills`** when adding or validating skills in this repo. Start with **`php-coding`** for PHP and WordPress development tasks.
