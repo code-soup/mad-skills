@@ -1,29 +1,33 @@
 ---
 name: wordpress-artifact
 description: |
-  Wire Code Soup Artifact (structured CPT JSON, list summaries, searchable meta) with metabox-schema admin forms and codesoup/options for global settings. Use when building or refactoring a WordPress plugin custom post type that needs schema-driven metaboxes, repository persistence, and clear separation from site-wide options tabs.
+  Wire codesoup/artifact for custom post types: JSON document persistence, list-row summaries, optional meta projections. Prefer metabox-schema for edit UI + save-time field checks; entity/repository bases for load/save everywhere else. Use codesoup/options only for site-wide settings. Use when adding or refactoring a CPT-heavy plugin.
 metadata:
   author: code-soup
   version: "1.0"
-  repository: https://github.com/code-soup/mad-skills
-  library-repository: https://github.com/code-soup/artifact
+  repository: https://github.com/code-soup/artifact
 ---
 
 # Artifact
 
-Structured custom-post data for WordPress plugins: [codesoup/metabox-schema](https://github.com/code-soup/metabox-schema) for edit-screen rendering, field sanitization, and validation on save (MetaboxSchema Validator) — not rendering alone — plus one JSON document per post, light list summaries in the excerpt, optional searchable meta. Entity and repository bases keep REST and background jobs from parsing posts by hand.
+Composer library `codesoup/artifact`: one JSON document per CPT post, a compact excerpt for list tables, and optional meta keys for queries — exposed through `Abstract_Entity` and `Abstract_Entity_Repository` so controllers and jobs share one model.
+
+**Recommended:** `composer require codesoup/metabox-schema`, define fields in `metabox/schema.php`, extend `Abstract_Entity_Admin` so Renderer + Validator handle the edit screen and save-time field rules. **Solo:** artifact only; subclass entity/repository and supply your own save entry points (metabox, REST, etc.).
 
 ## When to use
 
-- Adding or refactoring a **custom post type** whose fields are edited through **metabox-schema** (Renderer, field sanitization, Validator on save).
+- Adding or refactoring a **custom post type** with many fields and a stable JSON document model.
 - You want **entity + repository** boundaries (see mad-skills `wordpress-oop-patterns`) instead of ad hoc `get_post` + `json_decode` in REST or processors.
+- **Typical Code Soup setup:** **metabox-schema** for admin forms, field sanitization, and save-time validation; **Artifact** for persistence.
 - **Site-wide settings** (tabs, API keys, defaults) should stay in **codesoup/options**, not in artifact CPT JSON.
 
 ## Dependencies
 
 ```bash
-composer require codesoup/artifact codesoup/metabox-schema
-# optional, for global settings only:
+composer require codesoup/artifact
+# recommended — schema-driven admin (Abstract_Entity_Admin):
+composer require codesoup/metabox-schema
+# optional — global settings only:
 composer require codesoup/options
 ```
 
@@ -32,7 +36,7 @@ composer require codesoup/options
 | Piece | Base class / interface |
 |-------|-------------------------|
 | Domain model | `CodeSoup\Artifact\Abstract_Entity` |
-| Admin save cycle | `CodeSoup\Artifact\Abstract_Entity_Admin` |
+| Admin save cycle | `CodeSoup\Artifact\Abstract_Entity_Admin` (requires metabox-schema) |
 | Persistence | `CodeSoup\Artifact\Abstract_Entity_Repository` |
 | Per-type config | `CodeSoup\Artifact\Contracts\Entity_Constants_Interface` |
 
@@ -50,7 +54,7 @@ For end-to-end stubs (fictional **book** CPT, `ExamplePlugin` / **Acme Books**),
 
 ## Validation split
 
-- **Form/schema** — `MetaboxSchema\Validator` inside `Abstract_Entity_Admin::validate_before_save()`.
+- **Form/schema** (metabox path) — `MetaboxSchema\Validator` inside `Abstract_Entity_Admin::validate_before_save()`.
 - **Domain** — concrete entity `validate_domain()` after `set_data()` (title/slug rules, cross-field logic).
 
 ## Related skills
@@ -59,6 +63,6 @@ For end-to-end stubs (fictional **book** CPT, `ExamplePlugin` / **Acme Books**),
 
 ## Best practices
 
-- Keep **one** `metabox/schema.php` (or equivalent) as the custom fields definition schema for that post type; pass the same array to Renderer and Validator.
+- **With metabox-schema:** keep **one** `metabox/schema.php` (or equivalent) as the custom fields definition schema for that post type; pass the same array to Renderer and Validator.
 - Use the **repository** in REST controllers and background processors; never duplicate persistence field mapping.
 - Register hooks through `Hook_Registrar_Interface` and call `register()` once during plugin bootstrap.
